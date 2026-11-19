@@ -34,13 +34,13 @@ header h1 {
    Styles the links inside the navigation menu.
 --------------------------------------------------------- */
 nav a {
-    color: #202a22;
+    color: #202c22;
     margin: 0 12px;
     text-decoration: none;
     /*makes the green nav bolder. might change color depeding on 
     feedback*/
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 900;
 }
 
 
