@@ -190,7 +190,7 @@ const earthquakeMap = L.map("earthquake-map").setView([20, 0], 2);
      maxZoom: 18
  }).addTo(earthquakeMap);
 
- //now attempt to connect earthquake data from usgs to the leaflet map so 
+ //now attempting to connect earthquake data from usgs to the leaflet map so 
  //visitors cam see where the earthquake occurred. 
 
  // ---------------------------------------------------------
