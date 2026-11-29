@@ -200,6 +200,11 @@ getEarthquakes();
 //-- .addTo(earthquakeMap) displays that imagery on map.
 const earthquakeMap = L.map("earthquake-map").setView([20, 0], 2);
 
+//creates a layer group to manage earthquake markers
+//layer group is essentially a container that holds all 
+//my earthquake markers so i can manage them together. 
+const earthquakeMarkers = L.layerGroup().addTo(earthquakeMap);
+
  // Add OpenStreetMap tiles to display the world map.
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
      attribution: '&copy; OpenStreetMap contributors',
@@ -215,9 +220,13 @@ const earthquakeMap = L.map("earthquake-map").setView([20, 0], 2);
  // ---------------------------------------------------------
 
  function displayEarthquakeMarkers(earthquakes) {
+    
+    //clear previous markers before displaying earthquakes
+    earthquakeMarkers.clearLayers();
 
-    // Loop through each earthquake from the USGS data.
-    earthquakes.forEach(function (earthquake) {
+    //loop through each earthquake from the usgs data.
+    earthquakes.forEach(function(earthquake){
+    
 
         // Get the earthquake magnitude and location.
         const magnitude = earthquake.properties.mag;
@@ -263,7 +272,8 @@ const earthquakeMap = L.map("earthquake-map").setView([20, 0], 2);
 
         // Attach the popup and marker to the map.
         marker.bindPopup(popup);
-        marker.addTo(earthquakeMap);
+        //add the marker to the earthquake layer group
+        marker.addTo(earthquakeMarkers);
     });
 }
 
