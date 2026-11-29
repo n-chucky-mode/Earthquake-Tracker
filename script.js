@@ -6,9 +6,12 @@
 // Retrieves real earthquake information from the USGS.
 // ---------------------------------------------------------
 
-// USGS earthquake data from the past 24 hours.
+// USGS earthquake data feed base URL.
 const earthquakeURL =
-    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/";
+
+// Get the time range dropdown from the page.
+const timeFilter = document.querySelector("#time");
 
 // ---------------------------------------------------------
 // EARTHQUAKE FILTER
