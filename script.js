@@ -27,6 +27,9 @@ const earthquakeContainer = document.querySelector("#earthquake-list");
 
 // Listen for a change in the dropdown menu.
 magnitudeFilter.addEventListener("change", filterEarthquakes);
+
+//listens for a change in the time range dropdowm
+timeFilter.addEventListener("change", getEarthquakes);
 //****************************************************************************** */
 
 // Filter the cards using the selected magnitude.
@@ -81,6 +84,9 @@ async function getEarthquakes() {
     }
 
     try {
+
+        //this should allow the user to request dif earthquake data
+        //depending on the user's selection
 
         //Get the selected eartquake  time range
         const selectedTime = timeFilter.value;
