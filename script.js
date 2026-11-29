@@ -82,8 +82,15 @@ async function getEarthquakes() {
 
     try {
 
-        // Request earthquake information from USGS.
-        const response = await fetch(earthquakeURL);
+        //Get the selected eartquake  time range
+        const selectedTime = timeFilter.value;
+
+        //build the usgs url using the selected time range
+        const selectedUrl = 
+        earthquakeURL + "all_" + selectedTime + ".geojson";
+
+        //request eartquake info from usgs
+        const response = await fetch(selectedUrl);
 
         // Check whether the request was successful.
         if (!response.ok) {
