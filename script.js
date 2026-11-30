@@ -103,10 +103,8 @@ async function getEarthquakes() {
         // store earthquakes data for filtering
         earthquakeData = data.features;
 
-        // Display the earthquakes on the page.
-        displayEarthquakes(data.features);
-        // Display earthquake locations on the interactive map.
-        displayEarthquakeMarkers(data.features);
+        //apply the selected magnitude filter to the retrieved data.
+        filterEarthquakes();
 
     } catch (error) {
 
