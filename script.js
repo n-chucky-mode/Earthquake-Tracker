@@ -15,7 +15,7 @@ const timeFilter = document.querySelector("#time");
 
 //stores earthquake data for magnitude and time filtering
 //empty array that will hold eartquake information
-let earthquake = [];
+let earthquakeData = [];
 
 // ---------------------------------------------------------
 // EARTHQUAKE FILTER
