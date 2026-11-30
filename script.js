@@ -36,42 +36,32 @@ magnitudeFilter.addEventListener("change", filterEarthquakes);
 timeFilter.addEventListener("change", getEarthquakes);
 //****************************************************************************** */
 
-// Filter the cards using the selected magnitude.
+/// Filter earthquakes using the selected magnitude.
 function filterEarthquakes() {
 
     // Get the selected magnitude value.
     const selectedMagnitude = magnitudeFilter.value;
 
-    // Get all earthquake cards, including newly created ones.
-    const cards = document.querySelectorAll(".earthquake-card");
+    // Filter the stored earthquake data.
+    const filteredEarthquakes = earthquakeData.filter(function (earthquake) {
 
-    // Check each earthquake card.
-    cards.forEach(function (card) {
+        // Get the earthquake magnitude.
+        const magnitude = earthquake.properties.mag;
 
-        // Find the magnitude text inside the card.
-        const magnitudeText = card.querySelector("p").textContent;
-
-        // Pull the number out of the text.
-        const magnitude = parseFloat(
-            magnitudeText.replace("Magnitude:", "")
-        );
-
-        // Show all cards if "All Earthquakes" is selected.
+        // Show all earthquakes if "all" is selected.
         if (selectedMagnitude === "all") {
-            card.style.display = "block";
+            return true;
         }
 
-        // Otherwise, only show earthquakes at or above
-        // the selected magnitude.
-        else if (magnitude >= Number(selectedMagnitude)) {
-            card.style.display = "block";
-        }
-
-        // Hide earthquakes that do not meet the filter.
-        else {
-            card.style.display = "none";
-        }
+        // Return earthquakes that meet the selected magnitude.
+        return magnitude >= Number(selectedMagnitude);
     });
+
+    // Update the earthquake cards.
+    displayEarthquakes(filteredEarthquakes);
+
+    // Update the interactive map markers.
+    displayEarthquakeMarkers(filteredEarthquakes);
 }
 
 // ---------------------------------------------------------
