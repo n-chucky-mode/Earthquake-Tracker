@@ -13,6 +13,10 @@ const earthquakeURL =
 // Get the time range dropdown from the page.
 const timeFilter = document.querySelector("#time");
 
+//stores earthquake data for magnitude and time filtering
+//empty array that will hold eartquake information
+let earthquake = [];
+
 // ---------------------------------------------------------
 // EARTHQUAKE FILTER
 // Filters the earthquake cards by magnitude.
@@ -105,6 +109,9 @@ async function getEarthquakes() {
 
         // Convert the response into JavaScript data.
         const data = await response.json();
+
+        // store earthquakes data for filtering
+        earthquakeData = data.features;
 
         // Display the earthquakes on the page.
         displayEarthquakes(data.features);
