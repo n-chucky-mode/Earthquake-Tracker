@@ -169,8 +169,7 @@ function displayEarthquakes(earthquakes) {
         earthquakeContainer.appendChild(card);
     });
 
-    // Apply the currently selected magnitude filter.
-    filterEarthquakes();
+    
 }
 
 // ---------------------------------------------------------
