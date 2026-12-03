@@ -46,6 +46,16 @@ magnitudeFilter.addEventListener("change", filterEarthquakes);
 
 //listens for a change in the time range dropdowm
 timeFilter.addEventListener("change", getEarthquakes);
+
+// Listen for a click on the Load More button.
+loadMoreButton.addEventListener("click", function () {
+
+    // Increase the number of displayed earthquake cards.
+    displayLimit += cardsPerClick;
+
+    // Display the additional earthquake cards.
+    filterEarthquakes();
+});
 //****************************************************************************** */
 
 /// Filter earthquakes using the selected magnitude.
