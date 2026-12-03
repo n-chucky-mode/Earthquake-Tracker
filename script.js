@@ -17,6 +17,15 @@ const timeFilter = document.querySelector("#time");
 //empty array that will hold eartquake information
 let earthquakeData = [];
 
+// Set the initial number of earthquake cards.
+let displayLimit = 10;
+
+// Number of additional cards to display per click.
+const cardsPerClick = 10;
+
+// Get the Load More button from the page.
+const loadMoreButton = document.querySelector("#load-more");
+
 // ---------------------------------------------------------
 // EARTHQUAKE FILTER
 // Filters the earthquake cards by magnitude.
@@ -139,7 +148,7 @@ function displayEarthquakes(earthquakes) {
         const totalEarthquakes = earthquakes.length;
 
         // Calculate how many earthquake cards will be displayed.
-        const displayedCount = Math.min(10, totalEarthquakes);
+        const displayedCount = Math.min(displayLimit, totalEarthquakes);
     
         // Display the number of matching earthquakes.
         earthquakeCount.textContent =
