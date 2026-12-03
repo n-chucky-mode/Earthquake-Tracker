@@ -28,6 +28,9 @@ const magnitudeFilter = document.querySelector("#magnitude");
 // Get the container where earthquake cards will appear.
 const earthquakeContainer = document.querySelector("#earthquake-list");
 
+// Get the earthquake counter from the page.
+const earthquakeCount = document.querySelector("#earthquake-count");
+
 
 // Listen for a change in the dropdown menu.
 magnitudeFilter.addEventListener("change", filterEarthquakes);
@@ -126,6 +129,22 @@ function displayEarthquakes(earthquakes) {
 
     // Clear the loading message before displaying earthquakes.
     earthquakeContainer.replaceChildren();
+
+        // Keep only earthquakes with valid magnitudes.
+        earthquakes = earthquakes.filter(function (earthquake) {
+            return Number.isFinite(earthquake.properties.mag);
+        });
+
+        // Count earthquakes with valid magnitudes.
+        const totalEarthquakes = earthquakes.length;
+
+        // Calculate how many earthquake cards will be displayed.
+        const displayedCount = Math.min(10, totalEarthquakes);
+    
+        // Display the number of matching earthquakes.
+        earthquakeCount.textContent =
+            "Showing " + displayedCount + " of " +
+            totalEarthquakes + " earthquakes";
 
     // Display the 10 most recent reported earthquakes.
     earthquakes.slice(0, 10).forEach(function (earthquake) {
