@@ -41,11 +41,23 @@ const earthquakeContainer = document.querySelector("#earthquake-list");
 const earthquakeCount = document.querySelector("#earthquake-count");
 
 
-// Listen for a change in the dropdown menu.
-magnitudeFilter.addEventListener("change", filterEarthquakes);
+// Listen for a change in the magnitude dropdown.
+magnitudeFilter.addEventListener("change", function () {
 
-//listens for a change in the time range dropdowm
-timeFilter.addEventListener("change", getEarthquakes);
+    // Reset the earthquake card limit.
+    displayLimit = 10;
+
+    filterEarthquakes();
+});
+
+// Listen for a change in the time range dropdown.
+timeFilter.addEventListener("change", function () {
+
+    // Reset the earthquake card limit.
+    displayLimit = 10;
+
+    getEarthquakes();
+});
 
 // Listen for a click on the Load More button.
 loadMoreButton.addEventListener("click", function () {
