@@ -157,6 +157,9 @@ function displayEarthquakes(earthquakes) {
         // Count earthquakes with valid magnitudes.
         const totalEarthquakes = earthquakes.length;
 
+        // Hide the Load More button when all earthquakes are displayed.
+        loadMoreButton.hidden = displayedCount >= totalEarthquakes;
+
         // Calculate how many earthquake cards will be displayed.
         const displayedCount = Math.min(displayLimit, totalEarthquakes);
     
