@@ -155,8 +155,9 @@ function displayEarthquakes(earthquakes) {
             "Showing " + displayedCount + " of " +
             totalEarthquakes + " earthquakes";
 
-    // Display the 10 most recent reported earthquakes.
-    earthquakes.slice(0, 10).forEach(function (earthquake) {
+    
+    // Display earthquakes based on the current display limit.
+    earthquakes.slice(0, displayLimit).forEach(function (earthquake){
 
         // Get the earthquake details.
         const magnitude = earthquake.properties.mag;
